@@ -1,0 +1,10 @@
+{
+  "name": "@keetacash/keeta",
+  "version": "0.0.1",
+  "private": true,
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "dependencies": {
+    "@keetanetwork/keetanet-client": "^0.16.1"
+  }
+}
