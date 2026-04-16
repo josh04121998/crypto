@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(ls -la .env*)",
+      "Bash(ls -la apps/mobile/.env*)",
+      "Bash(pnpm install:*)",
+      "mcp__Claude_Preview__preview_start",
+      "Bash(npx tsc:*)",
+      "Bash(node .test-dist/scripts/run-tests.js)",
+      "Bash(pnpm test:*)",
+      "Bash(pnpm typecheck:*)"
+    ]
+  }
+}

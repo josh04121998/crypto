@@ -3,6 +3,7 @@ import { PropsWithChildren, useState } from 'react';
 import { TamaguiProvider, Theme } from 'tamagui';
 
 import tamaguiConfig from '../../tamagui.config';
+import { AuthProvider } from './AuthProvider';
 
 export function AppProviders({ children }: PropsWithChildren) {
   const [queryClient] = useState(
@@ -20,7 +21,9 @@ export function AppProviders({ children }: PropsWithChildren) {
   return (
     <TamaguiProvider config={tamaguiConfig} defaultTheme="dark">
       <Theme name="dark">
-        <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
+        <QueryClientProvider client={queryClient}>
+          <AuthProvider>{children}</AuthProvider>
+        </QueryClientProvider>
       </Theme>
     </TamaguiProvider>
   );

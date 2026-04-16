@@ -8,7 +8,8 @@
     "ios": "expo start --ios",
     "web": "expo start --web",
     "dev": "expo start",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test": "tsc -p tsconfig.tests.json && node .test-dist/scripts/run-tests.js"
   },
   "dependencies": {
     "@expo/metro-runtime": "~6.1.2",
@@ -41,6 +42,7 @@
     "react-native-screens": "~4.16.0",
     "react-native-toast-message": "^2.3.3",
     "react-native-web": "^0.21.2",
+    "react-native-url-polyfill": "^2.0.0",
     "tamagui": "2.0.0-rc.38",
     "zod": "^4.1.12",
     "zustand": "^5.0.8"

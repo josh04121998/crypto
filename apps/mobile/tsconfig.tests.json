@@ -1,0 +1,16 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "module": "CommonJS",
+    "moduleResolution": "Node",
+    "outDir": "./.test-dist",
+    "noEmit": false,
+    "types": ["node", "expo-router/types"]
+  },
+  "include": [
+    "scripts/**/*.ts",
+    "src/lib/env-resolver.ts",
+    "src/store/auth-store.factory.ts",
+    "src/store/wallet-bootstrap-store.factory.ts"
+  ]
+}

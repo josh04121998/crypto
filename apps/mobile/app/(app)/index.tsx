@@ -1,21 +1,24 @@
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Button, Card, H1, Paragraph, Separator, Text, XStack, YStack } from 'tamagui';
 
-import { useKeetaHello } from '../src/features/home/useKeetaHello';
+import { useKeetaHello } from '../../src/features/home/useKeetaHello';
+import { useAuthStore } from '../../src/store/auth.store';
 
 export default function HomeScreen() {
   const { data, isLoading, refetch, error } = useKeetaHello();
+  const user = useAuthStore((state) => state.user);
+  const signOut = useAuthStore((state) => state.signOut);
 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: '#050816' }}>
       <YStack flex={1} padding="$5" gap="$4">
         <YStack gap="$2">
           <Text color="$green10" fontSize={13} fontWeight="700">
-            Sprint 1
+            Signed in
           </Text>
           <H1 color="white">KeetaCash</H1>
           <Paragraph color="#95A4C6" size="$5">
-            Expo foundation, Keeta SDK wrapper, and first network handshake.
+            {user?.email ? `Authenticated as ${user.email}` : 'Wallet bootstrap is complete.'}
           </Paragraph>
         </YStack>
 
@@ -31,7 +34,7 @@ export default function HomeScreen() {
                 </Text>
               </XStack>
               <Paragraph color="#95A4C6">
-                This will become the balance card. For now it proves our app shell and adapter layer are wired.
+                This remains our signed-in foundation card until real balances replace it.
               </Paragraph>
             </YStack>
           </Card.Header>
@@ -48,6 +51,9 @@ export default function HomeScreen() {
               />
               <Button theme="green" onPress={() => refetch()}>
                 Refresh Keeta Handshake
+              </Button>
+              <Button backgroundColor="#0D1325" borderColor="#1C2744" borderWidth={1} onPress={() => signOut()}>
+                Sign out
               </Button>
             </YStack>
           </Card.Footer>
